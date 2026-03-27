@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            margin-left: 410px;
+        background-color: rgb(170, 251, 251);
+        }
+        h2{
+            color: blue;
+            font-style: bold;
+        }
+        .box{
+            width: 300px;
+            height: 500px;
+            border-radius: 20px;
+            background:white;
+            padding: 20px;
+            justify-content: center;
+            
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px;
+            margin-left: 5px;
+            cursor: pointer;
+            border-radius: 10%;
+            background-color: aquamarine;
+            color:blue;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 10px;
+            padding: 10px;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        #message {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>To-Do List</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter task"><br>
+    <button onclick="addTask()">Add Task</button>
+
+    <p id="message"></p>
+
+    <h3 id="totalTasks">Total Tasks: 0</h3>
+
+    <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        let tasks = [];
+
+        function addTask() {
+            const input = document.getElementById("taskInput");
+            const message = document.getElementById("message");
+
+            if (input.value.trim() === "") {
+                message.textContent = "Please enter a task!";
+                return;
+            }
+
+            message.textContent = "";
+
+            tasks.push({
+                text: input.value,
+                completed: false
+            });
+
+            input.value = "";
+            displayTasks();
+        }
+
+        function displayTasks() {
+            const list = document.getElementById("taskList");
+            const total = document.getElementById("totalTasks");
+
+            list.innerHTML = "";
+
+            if (tasks.length === 0) {
+                list.innerHTML = "<p>No tasks available</p>";
+                total.textContent = "Total Tasks: 0";
+                return;
+            }
+
+            for (let i = 0; i < tasks.length; i++) {
+                let li = document.createElement("li");
+
+                let span = document.createElement("span");
+                span.textContent = tasks[i].text;
+
+                if (tasks[i].completed) {
+                    span.classList.add("completed");
+                }
+
+                span.onclick = function () {
+                    tasks[i].completed = !tasks[i].completed;
+                    displayTasks();
+                };
+
+                let delBtn = document.createElement("button");
+                delBtn.textContent = "Delete";
+
+                delBtn.onclick = function () {
+                    tasks.splice(i, 1);
+                    displayTasks();
+                };
+
+                li.appendChild(span);
+                li.appendChild(delBtn);
+
+                list.appendChild(li);
+            }
+
+            total.textContent = "Total Tasks: " + tasks.length;
+        }
+    </script>
+
+</body>
+</html>
